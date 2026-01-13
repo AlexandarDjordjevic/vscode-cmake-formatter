@@ -1,0 +1,11 @@
+.vscode/**
+.git/**
+.gitignore
+.prettierrc
+src/**
+out/**/*.map
+**/*.ts
+!**/*.d.ts
+**/*.test.ts
+node_modules/**
+*.vsix

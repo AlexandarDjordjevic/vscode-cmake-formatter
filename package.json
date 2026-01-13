@@ -1,0 +1,64 @@
+{
+  "name": "gersemi-cmake-formatter",
+  "repository": {"url": "https://github.com/AlexandarDjordjevic/vscode-cmake-formatter"},
+  "displayName": "CMake Formatter",
+  "description": "Format CMake files using gersemi",
+  "version": "0.1.0",
+  "icon": "icon/image.png",
+  "publisher": "alexandar-djordjevic",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Formatters"
+  ],
+  "keywords": [
+    "cmake",
+    "formatter",
+    "gersemi"
+  ],
+  "activationEvents": [
+    "onLanguage:cmake"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "cmake",
+        "extensions": [
+          ".cmake"
+        ],
+        "filenames": [
+          "CMakeLists.txt"
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "CMake Formatter",
+      "properties": {
+        "cmakeFormatter.gersemiPath": {
+          "type": "string",
+          "default": "gersemi",
+          "description": "Path to the gersemi executable"
+        },
+        "cmakeFormatter.lineWidth": {
+          "type": "number",
+          "default": 80,
+          "description": "Maximum line width for formatting"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.22.0",
+    "typescript": "^5.3.0"
+  }
+}
